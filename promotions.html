@@ -1,0 +1,708 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Promo — KSBOT Voucher</title>
+  <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800;900&display=swap" rel="stylesheet" />
+
+  <style>
+    *, *::before, *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    :root {
+      --red: #e8192c;
+      --red-dark: #c41020;
+      --red-light: #ff3347;
+      --bg: #f4f6fb;
+      --white: #ffffff;
+      --gray-light: #f0f2f8;
+      --gray: #8a8fa8;
+      --text: #1a1d2e;
+      --text-soft: #555a75;
+      --border: #e2e6f0;
+      --shadow: 0 2px 16px rgba(0,0,0,0.07);
+      --radius: 14px;
+      --green: #16a34a;
+      --yellow: #d97706;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: 'Nunito', sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      min-height: 100vh;
+    }
+
+    nav {
+      background: var(--white);
+      border-bottom: 1px solid var(--border);
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      box-shadow: 0 2px 10px rgba(0,0,0,0.06);
+    }
+
+    .nav-inner {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 0 20px;
+      height: 62px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 20px;
+    }
+
+    .nav-logo {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      text-decoration: none;
+    }
+
+    .logo-icon {
+      width: 38px;
+      height: 38px;
+      background: var(--red);
+      border-radius: 10px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: white;
+      font-weight: 900;
+    }
+
+    .logo-text {
+      font-size: 18px;
+      font-weight: 900;
+      color: var(--text);
+    }
+
+    .logo-text span {
+      color: var(--red);
+    }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      list-style: none;
+    }
+
+    .nav-links a {
+      text-decoration: none;
+      font-weight: 700;
+      font-size: 14px;
+      color: var(--text);
+      padding: 7px 14px;
+      border-radius: 8px;
+      transition: .18s;
+    }
+
+    .nav-links a:hover,
+    .nav-links a.active {
+      background: #fff0f1;
+      color: var(--red);
+    }
+
+    .btn-login {
+      background: var(--red);
+      color: white;
+      border: none;
+      border-radius: 10px;
+      padding: 0 18px;
+      height: 38px;
+      font-family: inherit;
+      font-weight: 800;
+      font-size: 13px;
+      cursor: pointer;
+    }
+
+    .page-header {
+      max-width: 1200px;
+      margin: 26px auto 0;
+      padding: 0 20px;
+    }
+
+    .promo-hero {
+      background: linear-gradient(135deg, #1a1d2e 0%, #e8192c 55%, #ff6b35 100%);
+      border-radius: 22px;
+      padding: 36px;
+      color: white;
+      box-shadow: var(--shadow);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .promo-hero::after {
+      content: "";
+      position: absolute;
+      width: 260px;
+      height: 260px;
+      border-radius: 50%;
+      background: rgba(255,255,255,.12);
+      right: -80px;
+      top: -80px;
+    }
+
+    .promo-label {
+      display: inline-block;
+      background: rgba(255,255,255,.18);
+      border: 1px solid rgba(255,255,255,.25);
+      padding: 5px 12px;
+      border-radius: 999px;
+      font-size: 12px;
+      font-weight: 900;
+      margin-bottom: 12px;
+    }
+
+    .promo-hero h1 {
+      font-size: clamp(26px, 4vw, 42px);
+      font-weight: 900;
+      line-height: 1.1;
+      max-width: 620px;
+    }
+
+    .promo-hero p {
+      margin-top: 10px;
+      font-size: 14px;
+      color: rgba(255,255,255,.86);
+      max-width: 520px;
+      line-height: 1.6;
+    }
+
+    .promo-hero-actions {
+      margin-top: 20px;
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .btn-white,
+    .btn-outline {
+      display: inline-block;
+      padding: 10px 22px;
+      border-radius: 10px;
+      font-size: 13px;
+      font-weight: 900;
+      text-decoration: none;
+    }
+
+    .btn-white {
+      background: white;
+      color: var(--red);
+    }
+
+    .btn-outline {
+      color: white;
+      border: 1.5px solid rgba(255,255,255,.55);
+    }
+
+    .section {
+      max-width: 1200px;
+      margin: 28px auto 0;
+      padding: 0 20px;
+    }
+
+    .section-header {
+      display: flex;
+      align-items: end;
+      justify-content: space-between;
+      gap: 16px;
+      margin-bottom: 14px;
+    }
+
+    .section-title {
+      font-size: 22px;
+      font-weight: 900;
+    }
+
+    .section-sub {
+      font-size: 13px;
+      color: var(--text-soft);
+      margin-top: 4px;
+    }
+
+    .promo-tabs {
+      display: flex;
+      gap: 8px;
+      overflow-x: auto;
+      padding-bottom: 6px;
+      margin-bottom: 16px;
+      scrollbar-width: none;
+    }
+
+    .promo-tabs::-webkit-scrollbar {
+      display: none;
+    }
+
+    .promo-tab {
+      white-space: nowrap;
+      padding: 8px 18px;
+      border-radius: 30px;
+      font-weight: 800;
+      font-size: 13px;
+      cursor: pointer;
+      border: 2px solid var(--border);
+      background: var(--white);
+      color: var(--text-soft);
+      transition: .18s;
+    }
+
+    .promo-tab.active,
+    .promo-tab:hover {
+      background: var(--red);
+      border-color: var(--red);
+      color: white;
+    }
+
+    .promo-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+      gap: 16px;
+    }
+
+    .promo-card {
+      background: var(--white);
+      border-radius: var(--radius);
+      border: 1.5px solid var(--border);
+      box-shadow: var(--shadow);
+      overflow: hidden;
+      transition: .18s;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .promo-card:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 8px 24px rgba(0,0,0,.12);
+    }
+
+    .promo-img {
+      height: 150px;
+      background: linear-gradient(135deg, #1a1d2e, #e8192c);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 46px;
+      position: relative;
+    }
+
+    .promo-badge {
+      position: absolute;
+      top: 12px;
+      left: 12px;
+      background: var(--red);
+      color: white;
+      padding: 4px 10px;
+      border-radius: 999px;
+      font-size: 11px;
+      font-weight: 900;
+    }
+
+    .promo-body {
+      padding: 16px;
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .promo-category {
+      font-size: 11px;
+      font-weight: 900;
+      color: var(--red);
+      text-transform: uppercase;
+      letter-spacing: .8px;
+    }
+
+    .promo-name {
+      font-size: 16px;
+      font-weight: 900;
+      margin-top: 5px;
+      line-height: 1.35;
+    }
+
+    .promo-desc {
+      font-size: 13px;
+      color: var(--text-soft);
+      line-height: 1.5;
+      margin-top: 7px;
+      flex: 1;
+    }
+
+    .promo-meta {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-top: 14px;
+      padding-top: 12px;
+      border-top: 1px solid var(--border);
+      gap: 10px;
+    }
+
+    .promo-date {
+      font-size: 11px;
+      color: var(--gray);
+      font-weight: 700;
+    }
+
+    .btn-promo {
+      background: var(--red);
+      color: white;
+      border: none;
+      border-radius: 9px;
+      padding: 8px 14px;
+      font-family: inherit;
+      font-size: 12px;
+      font-weight: 900;
+      cursor: pointer;
+      text-decoration: none;
+      transition: .18s;
+      white-space: nowrap;
+    }
+
+    .btn-promo:hover {
+      background: var(--red-dark);
+    }
+
+    .voucher-box {
+      background: var(--white);
+      border: 1.5px dashed var(--red);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+      padding: 18px;
+      display: grid;
+      grid-template-columns: 1fr auto;
+      align-items: center;
+      gap: 14px;
+      margin-bottom: 12px;
+    }
+
+    .voucher-code {
+      display: inline-block;
+      background: #fff0f1;
+      color: var(--red);
+      padding: 6px 12px;
+      border-radius: 8px;
+      font-size: 14px;
+      font-weight: 900;
+      margin-top: 8px;
+      letter-spacing: .8px;
+    }
+
+    .voucher-title {
+      font-size: 15px;
+      font-weight: 900;
+    }
+
+    .voucher-desc {
+      font-size: 12px;
+      color: var(--text-soft);
+      margin-top: 4px;
+    }
+
+    .btn-copy {
+      background: var(--text);
+      color: white;
+      border: none;
+      border-radius: 10px;
+      height: 40px;
+      padding: 0 18px;
+      font-family: inherit;
+      font-weight: 900;
+      cursor: pointer;
+    }
+
+    .toast {
+      position: fixed;
+      right: 24px;
+      bottom: 24px;
+      background: var(--text);
+      color: white;
+      border-radius: 12px;
+      padding: 12px 20px;
+      font-size: 13px;
+      font-weight: 800;
+      box-shadow: 0 8px 24px rgba(0,0,0,.22);
+      opacity: 0;
+      transform: translateY(70px);
+      transition: .3s;
+      z-index: 999;
+    }
+
+    .toast.show {
+      opacity: 1;
+      transform: none;
+    }
+
+    footer {
+      margin-top: 50px;
+      background: var(--text);
+      color: rgba(255,255,255,.7);
+      text-align: center;
+      padding: 20px;
+      font-size: 12px;
+    }
+
+    @media(max-width: 768px) {
+      .nav-links {
+        display: flex;
+        gap: 2px;
+      }
+
+      .nav-links a {
+        font-size: 12px;
+        padding: 7px 9px;
+      }
+
+      .btn-login {
+        display: none;
+      }
+
+      .promo-hero {
+        padding: 26px 22px;
+      }
+
+      .voucher-box {
+        grid-template-columns: 1fr;
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+<nav>
+  <div class="nav-inner">
+    <a href="index.html" class="nav-logo">
+      <div class="logo-icon">K</div>
+      <span class="logo-text">KSBOT<span>Voucher</span></span>
+    </a>
+
+    <ul class="nav-links">
+  <li><a href="index.html">Home</a></li>
+  <li><a href="transaksi.html">Transaksi</a></li>
+  <li><a href="promotions.html">Promo</a></li>
+  <li><a href="sosial-media.html" class="active">Sosial Media</a></li>
+</ul>
+
+    <a href="login.html" class="btn-login" style="display:flex;align-items:center;text-decoration:none;">
+  Login
+</a>
+  </div>
+</nav>
+
+<div class="page-header">
+  <div class="promo-hero">
+    <span class="promo-label">🔥 Promo Spesial Minggu Ini</span>
+    <h1>Diskon top up game favorit kamu sampai 50%</h1>
+    <p>
+      Nikmati promo voucher, flash sale, dan kode diskon khusus dari KSBOT Voucher.
+      Buruan klaim sebelum promo berakhir.
+    </p>
+
+    <div class="promo-hero-actions">
+      <a href="#promo-list" class="btn-white">Lihat Promo</a>
+      <a href="#voucher" class="btn-outline">Klaim Voucher</a>
+    </div>
+  </div>
+</div>
+
+<section class="section" id="promo-list">
+  <div class="section-header">
+    <div>
+      <h2 class="section-title">🎁 Promo Tersedia</h2>
+      <p class="section-sub">Pilih promo terbaik untuk top up game dan voucher hiburan.</p>
+    </div>
+  </div>
+
+  <div class="promo-tabs">
+    <button class="promo-tab active" onclick="filterPromo('semua', this)">Semua</button>
+    <button class="promo-tab" onclick="filterPromo('game', this)">Top Up Game</button>
+    <button class="promo-tab" onclick="filterPromo('voucher', this)">Voucher</button>
+    <button class="promo-tab" onclick="filterPromo('hiburan', this)">Hiburan</button>
+  </div>
+
+  <div class="promo-grid">
+
+    <div class="promo-card" data-category="game">
+      <div class="promo-img" style="background:linear-gradient(135deg,#06b6d4,#3b82f6)">
+        <span class="promo-badge">DISKON 20%</span>
+        ⚔️
+      </div>
+      <div class="promo-body">
+        <div class="promo-category">Top Up Game</div>
+        <h3 class="promo-name">Mobile Legends Diamond Sale</h3>
+        <p class="promo-desc">Top up Diamond Mobile Legends lebih hemat untuk semua nominal tertentu.</p>
+        <div class="promo-meta">
+          <span class="promo-date">Berlaku sampai 31 Mei 2026</span>
+          <a href="index.html" class="btn-promo">Top Up</a>
+        </div>
+      </div>
+    </div>
+
+    <div class="promo-card" data-category="game">
+      <div class="promo-img" style="background:linear-gradient(135deg,#f97316,#ef4444)">
+        <span class="promo-badge">HOT</span>
+        🔥
+      </div>
+      <div class="promo-body">
+        <div class="promo-category">Top Up Game</div>
+        <h3 class="promo-name">Free Fire Bonus Diamond</h3>
+        <p class="promo-desc">Dapatkan harga spesial untuk pembelian Diamond Free Fire hari ini.</p>
+        <div class="promo-meta">
+          <span class="promo-date">Promo terbatas</span>
+          <a href="index.html" class="btn-promo">Klaim</a>
+        </div>
+      </div>
+    </div>
+
+    <div class="promo-card" data-category="game">
+      <div class="promo-img" style="background:linear-gradient(135deg,#fde68a,#f59e0b)">
+        <span class="promo-badge">DISKON 10%</span>
+        🎰
+      </div>
+      <div class="promo-body">
+        <div class="promo-category">Flash Sale</div>
+        <h3 class="promo-name">Higgs Game Island Tukar Kartu</h3>
+        <p class="promo-desc">Diskon khusus untuk item Tukar Kartu mulai dari 1B sampai 10B.</p>
+        <div class="promo-meta">
+          <span class="promo-date">Selama stok tersedia</span>
+          <a href="index.html" class="btn-promo">Beli</a>
+        </div>
+      </div>
+    </div>
+
+    <div class="promo-card" data-category="hiburan">
+      <div class="promo-img" style="background:linear-gradient(135deg,#1a1d2e,#e8192c)">
+        <span class="promo-badge">NEW</span>
+        🎬
+      </div>
+      <div class="promo-body">
+        <div class="promo-category">Hiburan</div>
+        <h3 class="promo-name">Netflix Premium Hemat</h3>
+        <p class="promo-desc">Nikmati voucher hiburan dengan harga lebih murah untuk pelanggan KSBOT.</p>
+        <div class="promo-meta">
+          <span class="promo-date">Minggu ini</span>
+          <a href="index.html" class="btn-promo">Lihat</a>
+        </div>
+      </div>
+    </div>
+
+    <div class="promo-card" data-category="voucher">
+      <div class="promo-img" style="background:linear-gradient(135deg,#a78bfa,#7c3aed)">
+        <span class="promo-badge">VOUCHER</span>
+        🎮
+      </div>
+      <div class="promo-body">
+        <div class="promo-category">Voucher Game</div>
+        <h3 class="promo-name">Voucher Game Spesial</h3>
+        <p class="promo-desc">Promo voucher game pilihan untuk Garena Shell, Steam Wallet, dan lainnya.</p>
+        <div class="promo-meta">
+          <span class="promo-date">Berlaku terbatas</span>
+          <a href="index.html" class="btn-promo">Cek</a>
+        </div>
+      </div>
+    </div>
+
+    <div class="promo-card" data-category="game">
+      <div class="promo-img" style="background:linear-gradient(135deg,#34d399,#059669)">
+        <span class="promo-badge">BONUS</span>
+        🌿
+      </div>
+      <div class="promo-body">
+        <div class="promo-category">Top Up Game</div>
+        <h3 class="promo-name">Genshin Impact Crystal Deal</h3>
+        <p class="promo-desc">Harga spesial Genesis Crystal untuk kamu yang ingin gacha lebih hemat.</p>
+        <div class="promo-meta">
+          <span class="promo-date">Promo mingguan</span>
+          <a href="index.html" class="btn-promo">Top Up</a>
+        </div>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<section class="section" id="voucher">
+  <div class="section-header">
+    <div>
+      <h2 class="section-title">🏷️ Kode Voucher</h2>
+      <p class="section-sub">Salin kode voucher lalu gunakan saat checkout.</p>
+    </div>
+  </div>
+
+  <div class="voucher-box">
+    <div>
+      <h3 class="voucher-title">Diskon pengguna baru</h3>
+      <p class="voucher-desc">Gunakan kode ini untuk mendapatkan potongan khusus transaksi pertama.</p>
+      <span class="voucher-code" id="code1">KSBOTNEW</span>
+    </div>
+    <button class="btn-copy" onclick="copyCode('KSBOTNEW')">Salin Kode</button>
+  </div>
+
+  <div class="voucher-box">
+    <div>
+      <h3 class="voucher-title">Promo top up game</h3>
+      <p class="voucher-desc">Kode promo khusus untuk pembelian produk game pilihan.</p>
+      <span class="voucher-code" id="code2">KSBOTGAME</span>
+    </div>
+    <button class="btn-copy" onclick="copyCode('KSBOTGAME')">Salin Kode</button>
+  </div>
+
+  <div class="voucher-box">
+    <div>
+      <h3 class="voucher-title">Promo akhir bulan</h3>
+      <p class="voucher-desc">Diskon spesial menjelang akhir bulan untuk semua pelanggan.</p>
+      <span class="voucher-code" id="code3">KSBOTHEMAT</span>
+    </div>
+    <button class="btn-copy" onclick="copyCode('KSBOTHEMAT')">Salin Kode</button>
+  </div>
+</section>
+
+<footer>
+  Copyright © 2025–2026 KSBOT Voucher. All Rights Reserved.
+</footer>
+
+<div class="toast" id="toast"></div>
+
+<script>
+  function filterPromo(category, btn) {
+    document.querySelectorAll('.promo-tab').forEach(tab => tab.classList.remove('active'));
+    btn.classList.add('active');
+
+    document.querySelectorAll('.promo-card').forEach(card => {
+      const match = category === 'semua' || card.dataset.category === category;
+      card.style.display = match ? 'flex' : 'none';
+    });
+  }
+
+  function copyCode(code) {
+    navigator.clipboard.writeText(code).then(() => {
+      showToast('✅ Kode disalin: ' + code);
+    }).catch(() => {
+      showToast('Kode promo: ' + code);
+    });
+  }
+
+  function showToast(message) {
+    const toast = document.getElementById('toast');
+    toast.textContent = message;
+    toast.classList.add('show');
+
+    setTimeout(() => {
+      toast.classList.remove('show');
+    }, 3000);
+  }
+</script>
+
+</body>
+</html>

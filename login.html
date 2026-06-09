@@ -1,0 +1,361 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+  <title>Login — KSBOT Voucher</title>
+
+  <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800;900&display=swap" rel="stylesheet" />
+
+  <style>
+    *, *::before, *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    :root {
+      --red: #e8192c;
+      --red-dark: #c41020;
+      --bg: #f4f6fb;
+      --white: #ffffff;
+      --gray-light: #f0f2f8;
+      --gray: #8a8fa8;
+      --text: #1a1d2e;
+      --text-soft: #555a75;
+      --border: #e2e6f0;
+      --shadow: 0 2px 16px rgba(0,0,0,0.07);
+    }
+
+    body {
+      font-family: 'Nunito', sans-serif;
+      min-height: 100vh;
+      background: linear-gradient(135deg, #1a1d2e 0%, #e8192c 55%, #ff6b35 100%);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+      color: var(--text);
+    }
+
+    .login-card {
+      width: 100%;
+      max-width: 420px;
+      background: var(--white);
+      border-radius: 22px;
+      box-shadow: 0 18px 50px rgba(0,0,0,.22);
+      padding: 28px;
+    }
+
+    .logo {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      margin-bottom: 18px;
+    }
+
+    .logo-icon {
+      width: 42px;
+      height: 42px;
+      border-radius: 12px;
+      background: var(--red);
+      color: white;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 900;
+      font-size: 20px;
+    }
+
+    .logo-text {
+      font-size: 20px;
+      font-weight: 900;
+    }
+
+    .logo-text span {
+      color: var(--red);
+    }
+
+    h1 {
+      font-size: 24px;
+      font-weight: 900;
+      text-align: center;
+      margin-bottom: 6px;
+    }
+
+    .subtitle {
+      text-align: center;
+      font-size: 13px;
+      color: var(--text-soft);
+      line-height: 1.6;
+      margin-bottom: 22px;
+    }
+
+    .login-btn {
+      width: 100%;
+      height: 46px;
+      border-radius: 12px;
+      border: 1.5px solid var(--border);
+      background: white;
+      font-family: inherit;
+      font-size: 14px;
+      font-weight: 900;
+      color: var(--text);
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      transition: .18s;
+      margin-bottom: 10px;
+    }
+
+    .login-btn:hover {
+      border-color: var(--red);
+      background: #fff0f1;
+      color: var(--red);
+    }
+
+    .login-btn.facebook {
+      background: #1877f2;
+      border-color: #1877f2;
+      color: white;
+    }
+
+    .login-btn.facebook:hover {
+      background: #0f5ec7;
+      border-color: #0f5ec7;
+      color: white;
+    }
+
+    .divider {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      margin: 20px 0;
+      font-size: 12px;
+      color: var(--gray);
+      font-weight: 800;
+    }
+
+    .divider::before,
+    .divider::after {
+      content: "";
+      flex: 1;
+      height: 1px;
+      background: var(--border);
+    }
+
+    .user-box {
+      display: none;
+      background: var(--gray-light);
+      border: 1.5px solid var(--border);
+      border-radius: 14px;
+      padding: 14px;
+      margin-top: 16px;
+      text-align: center;
+    }
+
+    .user-box img {
+      width: 64px;
+      height: 64px;
+      border-radius: 50%;
+      margin-bottom: 10px;
+    }
+
+    .user-name {
+      font-weight: 900;
+      font-size: 15px;
+    }
+
+    .user-email {
+      font-size: 12px;
+      color: var(--text-soft);
+      margin-top: 3px;
+      word-break: break-all;
+    }
+
+    .btn-home {
+      display: block;
+      width: 100%;
+      background: var(--red);
+      color: white;
+      text-align: center;
+      border-radius: 12px;
+      padding: 12px;
+      text-decoration: none;
+      font-size: 13px;
+      font-weight: 900;
+      margin-top: 12px;
+    }
+
+    .btn-logout {
+      width: 100%;
+      height: 42px;
+      border: none;
+      border-radius: 12px;
+      background: var(--text);
+      color: white;
+      font-family: inherit;
+      font-weight: 900;
+      cursor: pointer;
+      margin-top: 10px;
+    }
+
+    .note {
+      margin-top: 18px;
+      font-size: 11px;
+      color: var(--gray);
+      text-align: center;
+      line-height: 1.6;
+    }
+
+    .toast {
+      position: fixed;
+      bottom: 24px;
+      right: 24px;
+      background: #1a1d2e;
+      color: white;
+      border-radius: 12px;
+      padding: 12px 18px;
+      font-size: 13px;
+      font-weight: 800;
+      box-shadow: 0 8px 24px rgba(0,0,0,.25);
+      opacity: 0;
+      transform: translateY(70px);
+      transition: .3s;
+    }
+
+    .toast.show {
+      opacity: 1;
+      transform: none;
+    }
+  </style>
+</head>
+
+<body>
+
+  <div class="login-card">
+    <div class="logo">
+      <div class="logo-icon">K</div>
+      <div class="logo-text">KSBOT<span>Voucher</span></div>
+    </div>
+
+    <h1>Masuk ke Akun</h1>
+    <p class="subtitle">
+      Login untuk melihat transaksi, promo, dan mengelola akun KSBOT Voucher kamu.
+    </p>
+
+    <button class="login-btn" onclick="loginGoogle()">
+      🔵 Login dengan Google / Gmail
+    </button>
+
+    <button class="login-btn facebook" onclick="loginFacebook()">
+      📘 Login dengan Facebook
+    </button>
+
+    <div class="divider">ATAU</div>
+
+    <a href="index.html" class="btn-home">Kembali ke Home</a>
+
+    <div class="user-box" id="userBox">
+      <img id="userPhoto" src="" alt="Foto Profil" />
+      <div class="user-name" id="userName"></div>
+      <div class="user-email" id="userEmail"></div>
+
+      <a href="index.html" class="btn-home">Masuk ke Website</a>
+      <button class="btn-logout" onclick="logout()">Logout</button>
+    </div>
+
+    <p class="note">
+      Dengan login, kamu setuju menggunakan akun Google/Gmail atau Facebook untuk autentikasi.
+      Jangan pernah membagikan kode OTP atau password kepada siapa pun.
+    </p>
+  </div>
+
+  <div class="toast" id="toast"></div>
+
+  <script type="module">
+    import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.4/firebase-app.js";
+    import {
+      getAuth,
+      GoogleAuthProvider,
+      FacebookAuthProvider,
+      signInWithPopup,
+      signOut,
+      onAuthStateChanged
+    } from "https://www.gstatic.com/firebasejs/10.12.4/firebase-auth.js";
+
+    /*
+      GANTI BAGIAN INI DENGAN CONFIG FIREBASE KAMU
+    */
+    const firebaseConfig = {
+      apiKey: "ISI_API_KEY_KAMU",
+      authDomain: "ISI_PROJECT_ID.firebaseapp.com",
+      projectId: "ISI_PROJECT_ID",
+      storageBucket: "ISI_PROJECT_ID.appspot.com",
+      messagingSenderId: "ISI_MESSAGING_SENDER_ID",
+      appId: "ISI_APP_ID"
+    };
+
+    const app = initializeApp(firebaseConfig);
+    const auth = getAuth(app);
+
+    const googleProvider = new GoogleAuthProvider();
+    const facebookProvider = new FacebookAuthProvider();
+
+    window.loginGoogle = async function () {
+      try {
+        await signInWithPopup(auth, googleProvider);
+        showToast("✅ Berhasil login dengan Google");
+      } catch (error) {
+        showToast("❌ Login Google gagal: " + error.message);
+      }
+    };
+
+    window.loginFacebook = async function () {
+      try {
+        await signInWithPopup(auth, facebookProvider);
+        showToast("✅ Berhasil login dengan Facebook");
+      } catch (error) {
+        showToast("❌ Login Facebook gagal: " + error.message);
+      }
+    };
+
+    window.logout = async function () {
+      try {
+        await signOut(auth);
+        showToast("Berhasil logout");
+      } catch (error) {
+        showToast("Logout gagal: " + error.message);
+      }
+    };
+
+    onAuthStateChanged(auth, (user) => {
+      const userBox = document.getElementById("userBox");
+
+      if (user) {
+        userBox.style.display = "block";
+        document.getElementById("userName").textContent = user.displayName || "Pengguna KSBOT";
+        document.getElementById("userEmail").textContent = user.email || "Tidak ada email";
+        document.getElementById("userPhoto").src = user.photoURL || "https://ui-avatars.com/api/?name=KSBOT";
+      } else {
+        userBox.style.display = "none";
+      }
+    });
+
+    function showToast(message) {
+      const toast = document.getElementById("toast");
+      toast.textContent = message;
+      toast.classList.add("show");
+
+      setTimeout(() => {
+        toast.classList.remove("show");
+      }, 3500);
+    }
+  </script>
+
+</body>
+</html>
